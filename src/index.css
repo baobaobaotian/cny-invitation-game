@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: monospace;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* 禁用字体平滑，使文本更具像素感 */
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+  
+  /* 设置手机比例的视口尺寸 */
+  viewport-fit: cover;
+}
+
+body {
+  background: #000;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  
+  /* 像素风格的光标 */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Crect x='0' y='0' width='8' height='8' fill='%23ffffff'/%3E%3C/svg%3E") 0 0, auto;
+}
+
+/* 为移动端添加安全区域适配 */
+@media (max-width: 640px) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* 小屏手机适配 (max-width: 375px) */
+  @media (max-width: 375px) {
+     .game-container {
+      max-height: 68vh !important;
+    }
+     .game-button {
+       min-height: 3rem !important;
+       font-size: 0.9rem !important;
+       -webkit-tap-highlight-color: transparent; /* 移除iOS上的点击高亮 */
+       touch-action: manipulation; /* 优化触摸设备上的行为 */
+     }
+  }
+
+  /* 手机横屏适配 (max-height: 480px) */
+  @media (max-height: 480px) {
+    .game-container {
+      max-height: 55vh !important;
+    }
+     #pixel-game {
+      height: 45% !important;
+    }
+    
+     /* 优化手机端按钮的触摸体验 */
+   @media (max-width: 640px) {
+     .game-button {
+       min-height: 3.5rem !important;
+       font-size: 1.1rem !important;
+       -webkit-tap-highlight-color: transparent; /* 移除iOS上的点击高亮 */
+       touch-action: manipulation; /* 优化触摸设备上的行为 */
+     }
+     
+     .game-button:active {
+       transform: scale(0.92); /* 确保触摸时有明确的视觉反馈 */
+     }
+   }
+  }
+}
+
+/* 添加全局像素风格的滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border: 1px solid #555;
+}
+
+/* 输入框聚焦样式 - 赛博朋克风格 */
+input:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+}
+
+/* 禁用文本选择（提升游戏体验） */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 按钮点击波纹效果 */
+.game-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.game-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.game-button:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* 文本选择样式 - 像素风格 */
+::selection {
+  background: rgba(59, 130, 246, 0.7);
+  color: white;
+}
+
+/* 为文本添加像素化描边效果 */
+.text-pixel-stroke {
+  text-shadow: 
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+}
